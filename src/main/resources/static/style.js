@@ -35,25 +35,21 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const url = `http://localhost:8080/api/ruta?origen=${encodeURIComponent(origen)}&destino=${encodeURIComponent(destino)}&tiempo=${encodeURIComponent(tiempo)}`;
+    const url = `/api/ruta?origen=${encodeURIComponent(origen)}&destino=${encodeURIComponent(destino)}&tiempo=${encodeURIComponent(tiempo)}`;
 
     try {
       const response = await fetch(url);
       if (!response.ok) {
         throw new Error(`Error HTTP: ${response.status}`);
       }
-      const n = await response.json();
-      console.log("Respuesta de Java:", n);
 
-      const listaCompleta = Array.isArray(n) ? n : (n.estaciones || []);
+      const listaCompleta = await response.json();
 
       // Separar el tiempo total (último elemento) de la lista de estaciones
       const tiempoTotal = listaCompleta[listaCompleta.length - 1];
       const listaEstaciones = listaCompleta.slice(0, -1);
 
-      const lineaInfo = n.linea
-        ? `Recorrido por: ${n.linea} · Tiempo: ${tiempoTotal} min`
-        : `Total de paradas: ${listaEstaciones.length - 1} · Tiempo: ${tiempoTotal} min`;
+      const lineaInfo = `Total de paradas: ${listaEstaciones.length - 1} · Tiempo: ${tiempoTotal} min`;
 
       mostrarResultado(origen, destino, lineaInfo, listaEstaciones);
     } catch (error) {
