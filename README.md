@@ -4,7 +4,6 @@ Clonar el repositorio:
 
 ```bash
 git clone https://github.com/zhuorencheng2006-droid/ProyectoIA-Metrorrey.git
-cd ProyectoIA-Metrorrey
 ```
 
 ## Ejecución del proyecto
