@@ -50,7 +50,7 @@ public class AEstrella {
             double x= origen.element().getX()-destino.element().getX();
             double y= origen.element().getY()-destino.element().getY();
             double res= x*x + y*y;
-            return res/70.0;
+            return res/80.0;
     }
 
     public List<String> ruta(Vertex<Estacion> v,Map<Vertex<Estacion>,Vertex<Estacion>> padre,Map<Vertex<Estacion>,Double> g){
