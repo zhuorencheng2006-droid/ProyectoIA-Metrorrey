@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+	<title>Transporte de metrorrey</title>
+	<link rel="stylesheet" type="text/css" href="style.css">
+	<script src="style.js"></script>
+	<link rel="stylesheet" type="text/css" href="style.css?v=2">
+</head>
+<body>
+	<section>
+		<div class="Parametros">
+			<form id="formularioRuta">
+				<fieldset style="border:none;">
+					<legend>Introduzca:</legend>
+
+					<div class="campo">
+						<label for="forigen">Origen:</label>
+						<input type="text" id="forigen" origen="forigen" required>
+					</div>
+
+					<div class="campo">
+						<label for="fdestino">Destino:</label>
+						<input type="text" id="fdestino" destino="fdestino" required>
+					</div>
+
+					<div class="fila-enviar">
+						<input type="submit" value="Enviar">
+					</div>
+				</fieldset>
+			</form>
+
+			<div class="boton">
+				<button id="botonTema" onclick="cambiarTema()" class="pok">
+					<i id="iconoTema" class="fas fa-sun"></i>
+					<span id="textoTema">Soleado</span>
+				</button>
+			</div>
+
+			<div class="pie-proyecto">
+				<p>Trabajo de IA-UPM</p>
+				<img src="logo_upm.jpg" alt="Logo IA-UPM">
+			</div>
+		</div>
+
+		<img src="ImagenMetro.jpg" class="mapa">
+	</section>
+
+	<div id="modalRuta" class="modal-fondo">
+		<div class="modal-caja">
+			<span id="cerrarModal" class="cerrar">×</span>
+			<h2 id="tituloRuta">De Origen a Destino</h2>
+			<p id="lineaRuta" class="subtitulo-linea"></p>
+			<div id="contenedorEstaciones" class="ruta-visual"></div>
+		</div>
+	</div>
+</body>
+</html>
